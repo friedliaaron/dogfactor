@@ -4,7 +4,7 @@ name: Spiele aktualisieren
 # Spiele holen (scrape_games.R daily; montags wird auch die Wochenansicht neu gescannt).
 on:
   schedule:
-    - cron: "37 4 * * 1,2"   # Mo + Di 04:37 UTC (Di als Reserve). Nicht zur vollen Stunde, GitHub ueberspringt Laeufe um :00 oft
+    - cron: "0 4 * * 0,1"   # Sonntag + Montag 04:00 UTC = 05:00 Schweizer Winterzeit (06:00 Sommerzeit)
   workflow_dispatch:       # manuell starten: Actions > Spiele aktualisieren > Run workflow
 
 permissions:
