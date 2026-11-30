@@ -1,7 +1,8 @@
 # Shiny-App: 1. Liga Maenner (Swiss Volley Game Center)
 # Liest data/games.csv (scrape_games.R); data/ranking_history.csv (scrape_ranking.R) dient nur
 # noch zum Abgleich der berechneten Rangliste mit der offiziellen (Gruppe B).
-# Funktionen in R/ (von Shiny automatisch geladen): prep_games.R, tabelle.R, elo.R
+# Funktionen in R/ (von Shiny automatisch geladen): prep_games.R, tabelle.R, elo.R, vorberechnung.R
+# Vorberechnete Daten: data/cache.rds (vorberechnen.R)
 # Pakete: install.packages(c("shiny", "bslib", "DT", "ggplot2", "dplyr", "tidyr", "ggrepel", "readr"))
 
 library(shiny)
@@ -100,6 +101,11 @@ reg_plot <- function(d, yvar, y_log, title, y_lab, res_fmt) {
 }
 
 games_file <- file.path("data", "games.csv")
+
+# Spiele, Teamsicht, Elo und Ranglisten-Verlauf: vorberechnet in data/cache.rds
+# (vorberechnen.R bzw. GitHub-Workflow "Daten vorberechnen"), einmal pro App-Start geladen.
+# Passt der Cache nicht zu games.csv oder zum Code in R/, wird hier gerechnet (R/vorberechnung.R).
+daten <- daten_laden(games_file, file.path("data", "cache.rds"))
 
 # Hintergrund- und Schriftfarbe pro Resultat (Spiel-Explorer)
 res_bg <- c("3:0" = "#1B7F5A", "3:1" = "#1B7F5A", "3:2" = "#7CC4A4",
@@ -463,9 +469,10 @@ server <- function(input, output, session) {
   # Tabelle nach jedem Spieltag der gewaehlten Gruppe und Saison
   history <- reactive({
     req(input$rl_saison, input$rl_gruppe)
-    h <- tabelle_verlauf(spiele(), as.integer(input$rl_saison), input$rl_gruppe)
-    validate(need(!is.null(h), "Noch keine gespielten Spiele in dieser Gruppe."))
-    h
+    tv <- daten$tab_verlauf
+    h <- tv[tv$saison == as.integer(input$rl_saison) & tv$gruppe %in% input$rl_gruppe, ]
+    validate(need(nrow(h) > 0, "Noch keine gespielten Spiele in dieser Gruppe."))
+    dplyr::select(h, -saison, -gruppe)
   })
 
   observeEvent(history(), {
@@ -845,8 +852,7 @@ server <- function(input, output, session) {
 
   # === Spiel-Explorer =====================================================
   # games.csv in Teamsicht (zwei Zeilen pro Spiel), Funktionen in R/prep_games.R
-  spiele <- reactiveFileReader(60 * 1000, session, games_file,
-                               function(f) team_sicht(read_games(f)))
+  spiele <- reactive(daten$spiele)
 
   # Wertebereiche der Schieberegler; Filter greifen nur, wenn der Regler verschoben ist
   # (sonst wuerden Spiele ohne Ballpunkte, BQ = NA, wegfallen)
@@ -1007,8 +1013,8 @@ server <- function(input, output, session) {
 
   # === Elo-Rating =========================================================
   # Kern in R/elo.R; eingefrorene Parameter elo_par, Ball-Variante
-  games_roh <- reactiveFileReader(60 * 1000, session, games_file, read_games)
-  elo <- reactive(elo_app(games_roh()))
+  games_roh <- reactive(daten$games)
+  elo <- reactive(daten$elo)
 
   # Gruppe pro Teamsaison (aus der Qualifikation)
   elo_gruppen <- reactive({
