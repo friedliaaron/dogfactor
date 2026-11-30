@@ -172,7 +172,7 @@ ids_file <- file.path("app", "data", "game_ids.csv")   # Zwischenspeicher der ge
 dir.create(dirname(out_file), showWarnings = FALSE, recursive = TRUE)
 
 games <- if (file.exists(out_file)) {
-  read_csv(out_file, show_col_types = FALSE, col_types = cols(.default = col_guess(), zeit = col_character()))
+  read_csv(out_file, show_col_types = FALSE, col_types = cols(.default = col_guess(), zeit = "c", plz = "c", gruppe = "c", phase = "c", liga_txt = "c", heim = "c", gast = "c", halle = "c", ort = "c"))  # Textspalten fix (sonst liest readr z. B. plz als Zahl)
 } else NULL
 if (!is.null(games) && !all(c("gruppe", "heim_club", "plz") %in% names(games))) {
   message("Alte Datenbank ohne Gruppe/Club/PLZ: alle Spiele werden neu abgerufen.")
