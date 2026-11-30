@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   # Pushes des Scraper-Bots loesen keinen push-Trigger aus, darum zusaetzlich:
   workflow_run:
-    workflows: ["Spiele aktualisieren"]
+    workflows: ["Daten vorberechnen"]   # Kette: Scrape -> Vorberechnen -> Veroeffentlichen
     types: [completed]
 
 permissions:
