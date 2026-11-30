@@ -6,28 +6,23 @@
 #   - lokal: Rscript vorberechnen.R (im Repo-Root)
 # Die App laedt dann nur noch cache.rds. Im Browser (shinylive/webR) spart das mehrere Sekunden.
 #
-# Der Cache traegt einen Schluessel aus dem Inhalt von games.csv und dem Code in R/.
-# Passt der Schluessel nicht (neue Daten oder geaenderte Funktionen), rechnet die App selbst
-# (langsamer, aber immer korrekt).
+# Der Cache traegt einen Fingerabdruck der Spieldaten (aus den eingelesenen Werten, nicht aus
+# den Datei-Bytes, damit Zeilenenden oder Kodierung keine Rolle spielen). Passt er nicht zu
+# games.csv, rechnet die App selbst (langsamer, aber nie veraltet).
+# Nach Aenderungen an den Funktionen in R/ den Cache neu berechnen (macht der Workflow bei jedem
+# Push automatisch; lokal: Rscript vorberechnen.R) oder cache_version erhoehen.
 
-# Dateien, von denen der Cache abhaengt (Pfade relativ zum App-Ordner)
-cache_code_dateien <- function(r_dir = "R") {
-  sort(list.files(r_dir, pattern = "\\.R$", full.names = TRUE))
+cache_version <- 2L
+
+daten_fingerabdruck <- function(games) {
+  s <- function(x) sum(as.numeric(x), na.rm = TRUE)
+  paste(cache_version, nrow(games), s(games$game_id), s(games$gespielt),
+        s(games$saetze_heim), s(games$saetze_gast), s(games$baelle_heim), s(games$baelle_gast),
+        s(games$heim_id), s(games$gast_id), s(games$datum), sum(!is.na(games$gruppe)),
+        sep = "|")
 }
 
-# Schluessel aus Daten und Code. readLines erkennt LF und CRLF, daher gleicher Schluessel
-# unter Windows und Linux.
-cache_schluessel <- function(games_file, r_dir = "R") {
-  tmp <- tempfile()
-  on.exit(unlink(tmp))
-  zeilen <- unlist(lapply(c(games_file, cache_code_dateien(r_dir)), readLines,
-                          encoding = "UTF-8", warn = FALSE))
-  writeLines(zeilen, tmp, useBytes = TRUE)
-  unname(tools::md5sum(tmp))
-}
-
-vorberechnen <- function(games_file, r_dir = "R") {
-  games  <- read_games(games_file)
+vorberechnen <- function(games) {
   spiele <- team_sicht(games)
 
   # Rangliste nach jedem Spieltag, fuer jede Gruppe und Saison (Qualifikation)
@@ -42,17 +37,25 @@ vorberechnen <- function(games_file, r_dir = "R") {
     spiele      = spiele,
     elo         = elo_app(games),
     tab_verlauf = tab_verlauf,
-    schluessel  = cache_schluessel(games_file, r_dir),
-    erstellt    = Sys.time()
+    schluessel  = daten_fingerabdruck(games)
   )
 }
 
-# Cache laden, falls aktuell; sonst selbst rechnen
-daten_laden <- function(games_file, cache_file, r_dir = "R") {
+# Cache laden, falls er zu games.csv passt; sonst selbst rechnen
+daten_laden <- function(games_file, cache_file) {
+  games <- read_games(games_file)
+  grund <- "fehlt"
   if (file.exists(cache_file)) {
-    d <- tryCatch(readRDS(cache_file), error = function(e) NULL)
-    if (!is.null(d) && identical(d$schluessel, cache_schluessel(games_file, r_dir))) return(d)
+    d <- tryCatch(readRDS(cache_file), error = function(e) conditionMessage(e))
+    if (is.character(d)) {
+      grund <- paste("nicht lesbar:", d)
+    } else if (identical(d$schluessel, daten_fingerabdruck(games))) {
+      return(d)
+    } else {
+      grund <- paste0("passt nicht zu games.csv (Cache ", d$schluessel,
+                      ", Daten ", daten_fingerabdruck(games), ")")
+    }
   }
-  message("data/cache.rds fehlt oder passt nicht zu games.csv/R-Code: Daten werden in der App berechnet.")
-  vorberechnen(games_file, r_dir)
+  message("data/cache.rds ", grund, ": Daten werden in der App berechnet (langsamer).")
+  vorberechnen(games)
 }

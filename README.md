@@ -18,6 +18,8 @@
 Shiny-App zu den Spielen der 1. Liga Männer (alle Gruppen, ab Saison 2022/23). Sie läuft
 über shinylive direkt im Browser und wird auf GitHub Pages veröffentlicht.
 
+**Zur App: <https://friedliaaron.github.io/dogfactor/>**
+
 **Seiten der App**
 
 - **Rangliste:** Tabelle jeder Gruppe und Saison zu jedem Spieltag, Rang- und Punkteverlauf,
@@ -30,17 +32,21 @@ Shiny-App zu den Spielen der 1. Liga Männer (alle Gruppen, ab Saison 2022/23). 
 ├── app/
 │   ├── app.R                  Shiny-App
 │   ├── R/                     Hilfsfunktionen (Aufbereitung, Rangliste, Elo), von Shiny automatisch geladen
-│   └── data/games.csv         Spiel-Datenbank (eine Zeile pro Spiel)
+│   └── data/
+│       ├── games.csv          Spiel-Datenbank (eine Zeile pro Spiel)
+│       └── cache.rds          vorberechnete Daten für die App (Teamsicht, Elo, Ranglisten)
 ├── scrape_games.R             holt Spielplan und Resultate aus dem Game Center
+├── vorberechnen.R             erzeugt app/data/cache.rds
 └── .github/workflows/
-    ├── scrape.yml             jeden Montag 05:00 UTC: Spiele aktualisieren, CSV committen
-    └── deploy.yml             nach jedem Push und jedem Scrape: App auf GitHub Pages
+    ├── scrape.yml             Sonntag + Montag 05:00 Schweizer Zeit: Spiele aktualisieren, CSV committen
+    ├── precompute.yml         nach jedem Scrape und bei Code-Änderungen: cache.rds neu berechnen
+    └── deploy.yml             nach jedem Push und nach dem Vorberechnen: App auf GitHub Pages
 ```
 
 ## Arbeitsablauf
 
 Änderungen committen und pushen, dann wird die App automatisch neu veröffentlicht
-(dauert ein paar Minuten). Weil der Bot jeden Montag einen Commit mit neuen Daten macht,
+(dauert ein paar Minuten). Weil die Bots jeden Sonntag und Montag Commits mit neuen Daten machen,
 **vor dem Pushen immer zuerst `git pull`**.
 
 Den Scraper von Hand starten: **Actions › Spiele aktualisieren › Run workflow**.
