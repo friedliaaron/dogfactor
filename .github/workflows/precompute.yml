@@ -1,0 +1,59 @@
+name: Daten vorberechnen
+
+# Berechnet app/data/cache.rds (Teamsicht, Elo, Ranglisten nach jedem Spieltag), damit die App
+# im Browser nicht selbst rechnen muss. Laeuft im gleichen Rhythmus wie das Scrapen:
+# direkt nach jedem Lauf von "Spiele aktualisieren", zusaetzlich wenn sich Code oder Daten aendern.
+on:
+  workflow_run:
+    workflows: ["Spiele aktualisieren"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths:
+      - "app/R/**"
+      - "app/data/games.csv"
+      - "vorberechnen.R"
+  workflow_dispatch:   # manuell starten: Actions > Daten vorberechnen > Run workflow
+
+permissions:
+  contents: write
+
+concurrency:
+  group: precompute
+  cancel-in-progress: false
+
+jobs:
+  precompute:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main   # neuesten Stand inkl. Commit des Scrapers holen
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::dplyr
+            any::tibble
+
+      - name: Vorberechnen
+        run: Rscript vorberechnen.R
+
+      - name: Cache committen
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/data/cache.rds
+          if git diff --cached --quiet; then
+            echo "Keine Aenderung."
+          else
+            git commit -m "Cache $(date -u +%F)"
+            git pull --rebase
+            git push
+          fi
