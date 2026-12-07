@@ -2219,7 +2219,7 @@ game_id,saison,gruppe,datum,zeit,phase,liga_txt,heim,heim_id,heim_club,gast,gast
 402448,2026,Gruppe D,2026-12-05,16:00,Qualifikation,1L | Männer,Volley Oerlikon,846,912318,VBC Voléro Zürich,10,912470,TRUE,3,0,25,12,25,21,25,20,,,,,75,53,Sportanlage Schauenberg,8046,Zürich,2026-12-06
 402449,2026,Gruppe D,2026-12-05,14:00,Qualifikation,1L | Männer,Pallavolo Kreuzlingen,83,913252,VBC Schaffhausen,1473,913330,TRUE,3,1,25,21,25,21,24,26,25,17,,,99,85,Turnhalle Remisberg 1-2,8280,Kreuzlingen,2026-12-06
 402450,2026,Gruppe D,2026-12-05,13:00,Qualifikation,1L | Männer,STV St.Gallen Volleyball,3682,913420,VBC Andwil-Arnegg,2355,913040,TRUE,3,0,25,18,25,18,25,22,,,,,75,58,Sporthalle Schönenwegen 1-2,9000,St. Gallen,2026-12-06
-402396,2026,Gruppe D,2026-12-06,15:00,Qualifikation,1L | Männer,VBC Andwil-Arnegg,2355,913040,VBC Voléro Zürich,10,912470,FALSE,,,,,,,,,,,,,,,Doppelturnhalle Ebnet 1-3,9204,Andwil,2026-12-06
+402396,2026,Gruppe D,2026-12-06,15:00,Qualifikation,1L | Männer,VBC Andwil-Arnegg,2355,913040,VBC Voléro Zürich,10,912470,TRUE,1,3,22,25,25,17,23,25,17,25,,,87,92,Doppelturnhalle Ebnet 1-3,9204,Andwil,2026-12-07
 402445,2026,Gruppe D,2026-12-06,13:00,Qualifikation,1L | Männer,Axpo Volley Näfels,2,914190,VBC Züri Unterland,22,912220,TRUE,0,0,,,,,,,,,,,,,"Novalishalle, Lintharena SGU",8752,Näfels,2026-12-06
 402192,2026,Gruppe B,2026-12-08,20:30,Qualifikation,1L | Männer,VBC Langenthal,4482,907920,Volley Uni Bern,6246,907825,FALSE,,,,,,,,,,,,,,,Turnhalle HPS,4900,Langenthal,2026-11-24
 402055,2026,Gruppe A,2026-12-11,20:30,Qualifikation,1L | Männer,U60 Muristalden,543,907458,Nidau Volley,488,905270,FALSE,,,,,,,,,,,,,,,Campus Muristalden (grosse Halle),3006,Bern,2026-11-24
