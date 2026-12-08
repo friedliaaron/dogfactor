@@ -54,7 +54,7 @@ Den Scraper von Hand starten: **Actions › Spiele aktualisieren › Run workflo
 ## Lokal ausführen
 
 ```r
-install.packages(c("shiny", "bslib", "DT", "ggplot2", "dplyr", "tidyr", "ggrepel", "readr",
+install.packages(c("shiny", "bslib", "DT", "ggplot2", "dplyr", "ggrepel", "readr",
                    "rvest", "chromote", "xml2", "stringr", "purrr"))
 # im Repo-Root:
 #   Rscript scrape_games.R daily      # laufende Saison aktualisieren (braucht Google Chrome)

@@ -3,15 +3,25 @@
 # noch zum Abgleich der berechneten Rangliste mit der offiziellen (Gruppe B).
 # Funktionen in R/ (von Shiny automatisch geladen): prep_games.R, tabelle.R, elo.R, vorberechnung.R
 # Vorberechnete Daten: data/cache.rds (vorberechnen.R)
-# Pakete: install.packages(c("shiny", "bslib", "DT", "ggplot2", "dplyr", "tidyr", "ggrepel", "readr"))
+# Pakete: install.packages(c("shiny", "bslib", "DT", "ggplot2", "dplyr", "ggrepel"))
+# Ladezeit im Browser (shinylive/webR): jedes Paket kostet beim Start. tidyr und readr werden darum
+# nicht gebraucht (lang() unten, write.csv), ggrepel wird erst beim ersten Plot mit Labels geladen
+# (ggrepel:: statt library).
 
 library(shiny)
 library(bslib)
 library(DT)
 library(ggplot2)
 library(dplyr)
-library(tidyr)
-library(ggrepel)
+
+# Breite in lange Form (wie tidyr::pivot_longer, gleiche Zeilenreihenfolge)
+lang <- function(d, cols, names_to = "name", values_to = "value") {
+  i <- rep(seq_len(nrow(d)), each = length(cols))
+  out <- d[i, setdiff(names(d), cols), drop = FALSE]
+  out[[names_to]] <- rep(cols, times = nrow(d))
+  out[[values_to]] <- c(t(as.matrix(as.data.frame(d)[cols])))
+  out
+}
 
 `%||%` <- function(a, b) if (is.null(a) || length(a) == 0 || identical(a, "")) b else a
 
@@ -85,7 +95,7 @@ reg_plot <- function(d, yvar, y_log, title, y_lab, res_fmt) {
     geom_segment(aes(xend = ballquotient, yend = erwartet, colour = richtung),
                  linewidth = 0.9) +
     punkte_layers +
-    geom_text_repel(aes(label = res_lab), size = 3.6, seed = 1,
+    ggrepel::geom_text_repel(aes(label = res_lab), size = 3.6, seed = 1,
                              colour = ifelse(d$hl, accent, "grey30"),
                              fontface = ifelse(d$hl, "bold", "plain"),
                              box.padding = 0.6, min.segment.length = Inf) +
@@ -345,6 +355,45 @@ seite_elo <- layout_sidebar(
   )
 )
 
+# --- Akzentfarbe (statt bs_theme(primary = ...), siehe ui) ------------------
+akzent_css <- "
+:root, [data-bs-theme=light] {
+  --bs-primary: #C8102E; --bs-primary-rgb: 200, 16, 46;
+  --bs-link-color: #C8102E; --bs-link-color-rgb: 200, 16, 46;
+  --bs-link-hover-color: #A00D25; --bs-link-hover-color-rgb: 160, 13, 37;
+  --bs-primary-text-emphasis: #50061C; --bs-primary-bg-subtle: #F4CFD5; --bs-primary-border-subtle: #E9A0AB;
+  --bs-focus-ring-color: rgba(200, 16, 46, .25);
+}
+.btn-primary {
+  --bs-btn-bg: #C8102E; --bs-btn-border-color: #C8102E;
+  --bs-btn-hover-bg: #A00D25; --bs-btn-hover-border-color: #A00D25;
+  --bs-btn-active-bg: #8C0B20; --bs-btn-active-border-color: #8C0B20;
+  --bs-btn-disabled-bg: #C8102E; --bs-btn-disabled-border-color: #C8102E;
+  --bs-btn-focus-shadow-rgb: 200, 16, 46;
+}
+.btn-outline-primary {
+  --bs-btn-color: #C8102E; --bs-btn-border-color: #C8102E;
+  --bs-btn-hover-bg: #C8102E; --bs-btn-hover-border-color: #C8102E;
+  --bs-btn-active-bg: #C8102E; --bs-btn-active-border-color: #C8102E;
+}
+.pagination {
+  --bs-pagination-color: #C8102E; --bs-pagination-hover-color: #A00D25;
+  --bs-pagination-active-bg: #C8102E; --bs-pagination-active-border-color: #C8102E;
+}
+.nav-pills { --bs-nav-pills-link-active-bg: #C8102E; }
+.form-control:focus, .form-select:focus, .selectize-input.focus {
+  border-color: #E9A0AB; box-shadow: 0 0 0 .25rem rgba(200, 16, 46, .25);
+}
+.form-check-input:checked { background-color: #C8102E; border-color: #C8102E; }
+.irs--shiny .irs-bar, .irs--shiny .irs-from, .irs--shiny .irs-to, .irs--shiny .irs-single {
+  background: #C8102E; border-color: #C8102E;
+}
+.datepicker table tr td.active, .datepicker table tr td.range-start, .datepicker table tr td.range-end {
+  background: #C8102E !important; color: #fff !important;
+}
+table.dataTable { --dt-row-selected: 200, 16, 46; }
+"
+
 # --- Anpassungen fuer kleine Bildschirme (Handy) -----------------------------
 mobil_css <- "
 @media (max-width: 700px) {
@@ -379,9 +428,13 @@ $(window).on('resize', function() {
 
 ui <- page_navbar(
   title = "Swiss Volley 1. Liga Männer",
-  theme = bs_theme(version = 5, primary = accent),
+  # Standard-Theme ohne Anpassung: bslib liefert fertiges CSS mit. Mit eigener Farbe (primary = ...)
+  # wuerde Bootstrap bei jedem Start im Browser per Sass kompiliert (viele Sekunden).
+  # Das Rot kommt stattdessen aus akzent_css.
+  theme = bs_theme(version = 5),
   header = tags$head(
     tags$meta(name = "viewport", content = "width=device-width, initial-scale=1"),
+    tags$style(HTML(akzent_css)),
     tags$style(HTML(mobil_css)),
     tags$script(HTML(mobil_js))),
   navbar_options = navbar_options(theme = "dark"),
@@ -494,7 +547,7 @@ server <- function(input, output, session) {
              `Sieg 3:0 / 3:1` = siege_klar, `Sieg 3:2` = siege_tb,
              `Niederlage 2:3` = niederlagen_tb,
              `Niederlage 0:3 / 1:3` = niederlagen_klar) |>
-      pivot_longer(-c(team, punkte), names_to = "resultat", values_to = "n") |>
+      lang(names(result_cols), names_to = "resultat", values_to = "n") |>
       mutate(resultat = factor(resultat, levels = names(result_cols)))
 
     pts <- distinct(d, team, punkte)
@@ -544,7 +597,7 @@ server <- function(input, output, session) {
       geom_vline(xintercept = as.Date(input$datum), colour = "grey85", linetype = "dashed") +
       geom_step(aes(linewidth = hl, alpha = hl)) +
       geom_point(data = last, size = 3) +
-      geom_text_repel(data = last, aes(label = paste0(team, " (", punkte, ")")), colour = "grey15",
+      ggrepel::geom_text_repel(data = last, aes(label = paste0(team, " (", punkte, ")")), colour = "grey15",
                       fontface = ifelse(last$hl, "bold", "plain"),
                       direction = "y", hjust = 0, nudge_x = 3, size = if (mobil()) 3 else 3.6,
                       segment.colour = "grey85", seed = 1) +
@@ -881,11 +934,14 @@ server <- function(input, output, session) {
         Ort = spielort)
     } else if (input$ex_ansicht == "saetze") {
       # Eine Zeile pro Team und Satz, Punkte als Zahlen (sortier- und filterbar)
-      s |>
+      s <- s |>
         select(datum, saison_lbl, gruppe, phase, team, heim_ausw, gegner, resultat,
                matches("^s[1-5]_(fuer|gegen)$")) |>
-        tidyr::pivot_longer(matches("^s[1-5]_"), names_to = c("satz", ".value"),
-                            names_pattern = "s([1-5])_(fuer|gegen)") |>
+        mutate(.zeile = row_number())
+      bind_rows(lapply(1:5, function(i)
+        mutate(s, satz = i, fuer = .data[[sprintf("s%d_fuer", i)]],
+               gegen = .data[[sprintf("s%d_gegen", i)]]))) |>
+        arrange(.zeile, satz) |>
         filter(!is.na(fuer), !is.na(gegen)) |>
         transmute(
           Datum = datum, Saison = saison_lbl, Gruppe = gruppe, Phase = phase,
@@ -961,7 +1017,11 @@ server <- function(input, output, session) {
       d <- ex_anzeige()
       rows <- input$ex_tabelle_rows_all            # inkl. Spaltenfilter und Suche der Tabelle
       if (!is.null(rows)) d <- d[rows, , drop = FALSE]
-      readr::write_excel_csv(d, file, na = "")
+      # UTF-8 mit BOM, damit Excel Umlaute richtig anzeigt
+      con <- file(file, open = "w", encoding = "UTF-8")
+      on.exit(close(con))
+      cat("﻿", file = con)
+      utils::write.csv(d, con, row.names = FALSE, na = "")
     }
   )
 
@@ -975,7 +1035,7 @@ server <- function(input, output, session) {
     games_roh() |>
       filter(phase == "Qualifikation") |>
       select(saison, gruppe, heim_id, gast_id) |>
-      pivot_longer(c(heim_id, gast_id), values_to = "team_id") |>
+      lang(c("heim_id", "gast_id"), values_to = "team_id") |>
       distinct(saison, team_id, .keep_all = TRUE) |>
       select(saison, team_id, gruppe)
   })
@@ -1091,7 +1151,7 @@ server <- function(input, output, session) {
       geom_hline(yintercept = 1500, colour = "grey85") +
       geom_step(aes(linewidth = hl, alpha = hl)) +
       geom_point(data = last, size = 3) +
-      geom_text_repel(data = last, aes(label = team), colour = "grey15",
+      ggrepel::geom_text_repel(data = last, aes(label = team), colour = "grey15",
                       fontface = ifelse(last$hl, "bold", "plain"), direction = "y",
                       hjust = 0, nudge_x = 5, size = if (mobil()) 3 else 3.6, segment.colour = "grey80",
                       seed = 1) +
@@ -1250,7 +1310,7 @@ server <- function(input, output, session) {
              Elo = cumsum(elo_richtig) / n, Tabelle = cumsum(tab_richtig) / n,
              Heimteam = cumsum(heim_richtig) / n) |>
       select(datum, n, Elo, Tabelle, Heimteam) |>
-      tidyr::pivot_longer(c(Elo, Tabelle, Heimteam), names_to = "Prognose", values_to = "quote") |>
+      lang(c("Elo", "Tabelle", "Heimteam"), names_to = "Prognose", values_to = "quote") |>
       filter(n >= 10)
     validate(need(nrow(kum) > 0, "Zu wenige Spiele für den Verlauf."))
     ggplot(kum, aes(datum, quote, colour = Prognose)) +
