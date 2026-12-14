@@ -276,7 +276,6 @@ game_id,gruppe,saison
 402195,Gruppe B,2026
 402327,Gruppe C,2026
 402328,Gruppe C,2026
-402325,Gruppe C,2026
 402326,Gruppe C,2026
 402329,Gruppe C,2026
 402330,Gruppe C,2026
@@ -308,7 +307,6 @@ game_id,gruppe,saison
 402463,Gruppe D,2026
 402417,Gruppe D,2026
 402078,Gruppe A,2026
-402077,Gruppe A,2026
 402074,Gruppe A,2026
 402075,Gruppe A,2026
 402076,Gruppe A,2026
@@ -325,6 +323,7 @@ game_id,gruppe,saison
 402340,Gruppe C,2026
 402342,Gruppe C,2026
 402339,Gruppe C,2026
+402325,Gruppe C,2026
 402472,Gruppe D,2026
 402473,Gruppe D,2026
 402470,Gruppe D,2026
@@ -430,6 +429,7 @@ game_id,gruppe,saison
 402496,Gruppe D,2026
 402495,Gruppe D,2026
 402498,Gruppe D,2026
+402077,Gruppe A,2026
 402106,Gruppe A,2026
 402105,Gruppe A,2026
 402107,Gruppe A,2026
