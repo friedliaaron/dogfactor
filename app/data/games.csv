@@ -2245,29 +2245,28 @@ game_id,saison,gruppe,datum,zeit,phase,liga_txt,heim,heim_id,heim_club,gast,gast
 402455,2026,Gruppe D,2026-12-12,16:00,Qualifikation,1L | Männer,VBC Schaffhausen,1473,913330,STV St.Gallen Volleyball,3682,913420,TRUE,1,3,25,22,20,25,18,25,17,25,,,80,97,Sporthalle BBZ Mühlental,8200,Schaffhausen,2026-12-13
 402456,2026,Gruppe D,2026-12-12,15:00,Qualifikation,1L | Männer,VBC Glaronia,12704,914120,Axpo Volley Näfels,2,914190,TRUE,3,1,30,28,14,25,25,20,25,20,,,94,93,Kantonsschule 1-3 (A-C),8750,Glarus,2026-12-13
 402190,2026,Gruppe B,2026-12-14,20:30,Qualifikation,1L | Männer,Volero Aarberg,525,907005,VBC Uni Bern,6243,907820,TRUE,0,0,,,,,,,,,,,,,Sporthalle AARfit 1,3270,Aarberg,2026-12-14
-402063,2026,Gruppe A,2026-12-18,21:00,Qualifikation,1L | Männer,VBC Fribourg,5860,906150,U60 Muristalden,543,907458,FALSE,,,,,,,,,,,,,,,Salle du Belluard A,1700,Fribourg,2026-11-24
-402062,2026,Gruppe A,2026-12-19,15:00,Qualifikation,1L | Männer,VBC Cheseaux,10002,902150,Chênois Genève Volleyball,10569,901060,FALSE,,,,,,,,,,,,,,,Salle Derrière la Ville 1-2,1033,Cheseaux-sur-Lausanne,2026-11-24
-402064,2026,Gruppe A,2026-12-19,14:00,Qualifikation,1L | Männer,Bienne Volleyboys,10001,905090,Meyrin VBC,10591,901130,FALSE,,,,,,,,,,,,,,,Seeland Gymnasium/ Strandboden 5,2502,Biel/Bienne,2026-11-24
-402065,2026,Gruppe A,2026-12-19,13:00,Qualifikation,1L | Männer,VBC Servette Star-Onex,6903,901170,VBC Sainte-Croix,10127,902450,FALSE,,,,,,,,,,,,,,,Ecole des Racettes 1-2,1213,Onex,2026-11-24
-402066,2026,Gruppe A,2026-12-19,16:00,Qualifikation,1L | Männer,VBC Lausanne,1085,902240,VBC Fully,47,903060,FALSE,,,,,,,,,,,,,,,Salle omnisports de Grand-Vennes 1-3,1010,Lausanne,2026-11-24
-402193,2026,Gruppe B,2026-12-19,16:30,Qualifikation,1L | Männer,VBC Münchenbuchsee,32,907450,BTV Aarau,6145,910010,FALSE,,,,,,,,,,,,,,,Sekundarschule Münchenbuchsee 3,3053,Münchenbuchsee,2026-11-24
-402194,2026,Gruppe B,2026-12-19,18:00,Qualifikation,1L | Männer,Volero Aarberg,525,907005,VB Therwil,5459,909740,FALSE,,,,,,,,,,,,,,,Sporthalle AARfit 1,3270,Aarberg,2026-11-24
-402195,2026,Gruppe B,2026-12-19,20:00,Qualifikation,1L | Männer,VBC Uni Bern,6243,907820,Volleyball Papiermühle,877,907620,FALSE,,,,,,,,,,,,,,,Sporthalle ZSSW 2,3012,Bern,2026-11-24
-402196,2026,Gruppe B,2026-12-19,13:00,Qualifikation,1L | Männer,Volley Uni Bern,6246,907825,City Volley Basel,10147,909130,FALSE,,,,,,,,,,,,,,,Sporthalle ZSSW 2,3012,Bern,2026-11-24
-402197,2026,Gruppe B,2026-12-19,14:00,Qualifikation,1L | Männer,VBC Langenthal,4482,907920,Volley Muri Bern,6492,907456,FALSE,,,,,,,,,,,,,,,Sporthalle Hard 1,4900,Langenthal,2026-11-24
-402198,2026,Gruppe B,2026-12-19,17:30,Qualifikation,1L | Männer,Volley Oberdiessbach,62,907465,VBC Thun,3348,907800,FALSE,,,,,,,,,,,,,,,Primarschule Oberdiessbach Gesamthalle,3672,Oberdiessbach,2026-11-24
-402325,2026,Gruppe C,2026-12-19,18:00,Qualifikation,1L | Männer,TV Lunkhofen,29,910292,SV Volley Wyna,5365,910750,FALSE,,,,,,,,,,,,,,,Turnhalle Gesamthalle,8917,Oberlunkhofen,2026-11-24
-402327,2026,Gruppe C,2026-12-19,15:00,Qualifikation,1L | Männer,NNV Volley Talents Argovia,7553,910003,Raiffeisen Volleya Obwalden,504,911401,FALSE,,,,,,,,,,,,,,,Alte Kantonsschule Telli 5 (EG),5000,Aarau,2026-11-24
-402328,2026,Gruppe C,2026-12-19,16:00,Qualifikation,1L | Männer,VBC Sursee,4987,911590,Skål Team Volley Losone,14427,915060,FALSE,,,,,,,,,,,,,,,Sporthalle Zirkusplatz 3,6210,Sursee,2026-11-24
-402457,2026,Gruppe D,2026-12-19,16:00,Qualifikation,1L | Männer,VBC Züri Unterland,22,912220,VC Smash Winterthur,1772,913380,FALSE,,,,,,,,,,,,,,,Sporthalle Ruebisbach Feld 1-2,8302,Kloten,2026-11-24
-402458,2026,Gruppe D,2026-12-19,14:00,Qualifikation,1L | Männer,NNV Volleytalents Rapperswil-Jona,13940,914050,Volley Oerlikon,846,912318,FALSE,,,,,,,,,,,,,,,Grünfeld 3 (Ost),8645,Jona,2026-11-24
-402459,2026,Gruppe D,2026-12-19,14:00,Qualifikation,1L | Männer,Pallavolo Kreuzlingen,83,913252,VBC Galina,7885,914110,FALSE,,,,,,,,,,,,,,,Turnhalle Remisberg 1-2,8280,Kreuzlingen,2026-11-24
-402061,2026,Gruppe A,2026-12-20,16:00,Qualifikation,1L | Männer,Colombier Volley,6298,904060,Nidau Volley,488,905270,FALSE,,,,,,,,,,,,,,,Centre scolaire des Mûriers,2013,Colombier,2026-11-24
-402326,2026,Gruppe C,2026-12-20,16:00,Qualifikation,1L | Männer,Volley Schönenwerd,4855,910580,Volley Luzern,5849,911355,FALSE,,,,,,,,,,,,,,,Betoncoupe Arena 1,5012,Schönenwerd,2026-11-24
-402329,2026,Gruppe C,2026-12-20,16:00,Qualifikation,1L | Männer,#Dragons Lugano,4930,915155,LK Zug Volleyball,513,911630,FALSE,,,,,,,,,,,,,,,Palestra Palamondo Cadempino Gesamthalle,6814,Cadempino,2026-11-24
-402330,2026,Gruppe C,2026-12-20,17:00,Qualifikation,1L | Männer,Volley Emmen-Nord,77,911606,VBC Kanti Baden,26,910054,FALSE,,,,,,,,,,,,,,,Turnhalle Hübeli 1,6020,Emmen,2026-11-24
-402460,2026,Gruppe D,2026-12-20,13:00,Qualifikation,1L | Männer,Axpo Volley Näfels,2,914190,STV St.Gallen Volleyball,3682,913420,FALSE,,,,,,,,,,,,,,,"Novalishalle, Lintharena SGU",8752,Näfels,2026-11-24
-402461,2026,Gruppe D,2026-12-20,16:00,Qualifikation,1L | Männer,VBC Glaronia,12704,914120,VBC Schaffhausen,1473,913330,FALSE,,,,,,,,,,,,,,,Kantonsschule 1-3 (A-C),8750,Glarus,2026-11-24
+402063,2026,Gruppe A,2026-12-18,21:00,Qualifikation,1L | Männer,VBC Fribourg,5860,906150,U60 Muristalden,543,907458,TRUE,3,0,25,20,25,12,25,15,,,,,75,47,Salle du Belluard A,1700,Fribourg,2026-12-20
+402062,2026,Gruppe A,2026-12-19,15:00,Qualifikation,1L | Männer,VBC Cheseaux,10002,902150,Chênois Genève Volleyball,10569,901060,TRUE,1,3,23,25,23,25,25,23,24,26,,,95,99,Salle Derrière la Ville 1-2,1033,Cheseaux-sur-Lausanne,2026-12-20
+402064,2026,Gruppe A,2026-12-19,14:00,Qualifikation,1L | Männer,Bienne Volleyboys,10001,905090,Meyrin VBC,10591,901130,TRUE,0,3,27,29,16,25,21,25,,,,,64,79,Seeland Gymnasium/ Strandboden 5,2502,Biel/Bienne,2026-12-20
+402065,2026,Gruppe A,2026-12-19,13:00,Qualifikation,1L | Männer,VBC Servette Star-Onex,6903,901170,VBC Sainte-Croix,10127,902450,TRUE,3,2,23,25,25,13,25,20,18,25,15,11,106,94,Ecole des Racettes 1-2,1213,Onex,2026-12-20
+402066,2026,Gruppe A,2026-12-19,16:00,Qualifikation,1L | Männer,VBC Lausanne,1085,902240,VBC Fully,47,903060,TRUE,1,3,14,25,18,25,25,21,19,25,,,76,96,Salle omnisports de Grand-Vennes 1-3,1010,Lausanne,2026-12-20
+402193,2026,Gruppe B,2026-12-19,16:30,Qualifikation,1L | Männer,VBC Münchenbuchsee,32,907450,BTV Aarau,6145,910010,TRUE,3,1,25,18,25,21,22,25,25,15,,,97,79,Sekundarschule Münchenbuchsee 3,3053,Münchenbuchsee,2026-12-20
+402194,2026,Gruppe B,2026-12-19,18:00,Qualifikation,1L | Männer,Volero Aarberg,525,907005,VB Therwil,5459,909740,TRUE,1,3,23,25,20,25,25,23,22,25,,,90,98,Sporthalle AARfit 1,3270,Aarberg,2026-12-20
+402195,2026,Gruppe B,2026-12-19,20:00,Qualifikation,1L | Männer,VBC Uni Bern,6243,907820,Volleyball Papiermühle,877,907620,TRUE,3,1,25,22,25,20,17,25,25,21,,,92,88,Sporthalle ZSSW 2,3012,Bern,2026-12-20
+402196,2026,Gruppe B,2026-12-19,13:00,Qualifikation,1L | Männer,Volley Uni Bern,6246,907825,City Volley Basel,10147,909130,TRUE,2,3,19,25,21,25,25,21,25,16,12,15,102,102,Sporthalle ZSSW 2,3012,Bern,2026-12-20
+402197,2026,Gruppe B,2026-12-19,14:00,Qualifikation,1L | Männer,VBC Langenthal,4482,907920,Volley Muri Bern,6492,907456,TRUE,1,3,27,25,18,25,18,25,12,25,,,75,100,Sporthalle Hard 1,4900,Langenthal,2026-12-20
+402198,2026,Gruppe B,2026-12-19,17:30,Qualifikation,1L | Männer,Volley Oberdiessbach,62,907465,VBC Thun,3348,907800,TRUE,3,0,25,20,25,15,25,21,,,,,75,56,Primarschule Oberdiessbach Gesamthalle,3672,Oberdiessbach,2026-12-20
+402327,2026,Gruppe C,2026-12-19,15:00,Qualifikation,1L | Männer,NNV Volley Talents Argovia,7553,910003,Raiffeisen Volleya Obwalden,504,911401,TRUE,3,1,25,18,25,23,23,25,25,13,,,98,79,Alte Kantonsschule Telli 5 (EG),5000,Aarau,2026-12-20
+402328,2026,Gruppe C,2026-12-19,16:00,Qualifikation,1L | Männer,VBC Sursee,4987,911590,Skål Team Volley Losone,14427,915060,TRUE,3,0,25,14,25,20,25,12,,,,,75,46,Sporthalle Zirkusplatz 3,6210,Sursee,2026-12-20
+402457,2026,Gruppe D,2026-12-19,16:00,Qualifikation,1L | Männer,VBC Züri Unterland,22,912220,VC Smash Winterthur,1772,913380,TRUE,0,3,21,25,23,25,22,25,,,,,66,75,Sporthalle Ruebisbach Feld 1-2,8302,Kloten,2026-12-20
+402458,2026,Gruppe D,2026-12-19,14:00,Qualifikation,1L | Männer,NNV Volleytalents Rapperswil-Jona,13940,914050,Volley Oerlikon,846,912318,TRUE,3,1,23,25,25,21,25,22,25,19,,,98,87,Grünfeld 3 (Ost),8645,Jona,2026-12-20
+402459,2026,Gruppe D,2026-12-19,14:00,Qualifikation,1L | Männer,Pallavolo Kreuzlingen,83,913252,VBC Galina,7885,914110,TRUE,3,1,25,17,25,19,17,25,25,21,,,92,82,Turnhalle Remisberg 1-2,8280,Kreuzlingen,2026-12-20
+402061,2026,Gruppe A,2026-12-20,16:00,Qualifikation,1L | Männer,Colombier Volley,6298,904060,Nidau Volley,488,905270,FALSE,,,,,,,,,,,,,,,Centre scolaire des Mûriers,2013,Colombier,2026-12-20
+402326,2026,Gruppe C,2026-12-20,16:00,Qualifikation,1L | Männer,Volley Schönenwerd,4855,910580,Volley Luzern,5849,911355,FALSE,,,,,,,,,,,,,,,Betoncoupe Arena 1,5012,Schönenwerd,2026-12-20
+402329,2026,Gruppe C,2026-12-20,16:00,Qualifikation,1L | Männer,#Dragons Lugano,4930,915155,LK Zug Volleyball,513,911630,FALSE,,,,,,,,,,,,,,,Palestra Palamondo Cadempino Gesamthalle,6814,Cadempino,2026-12-20
+402330,2026,Gruppe C,2026-12-20,17:00,Qualifikation,1L | Männer,Volley Emmen-Nord,77,911606,VBC Kanti Baden,26,910054,FALSE,,,,,,,,,,,,,,,Turnhalle Hübeli 1,6020,Emmen,2026-12-20
+402460,2026,Gruppe D,2026-12-20,13:00,Qualifikation,1L | Männer,Axpo Volley Näfels,2,914190,STV St.Gallen Volleyball,3682,913420,FALSE,,,,,,,,,,,,,,,"Novalishalle, Lintharena SGU",8752,Näfels,2026-12-20
+402461,2026,Gruppe D,2026-12-20,16:00,Qualifikation,1L | Männer,VBC Glaronia,12704,914120,VBC Schaffhausen,1473,913330,FALSE,,,,,,,,,,,,,,,Kantonsschule 1-3 (A-C),8750,Glarus,2026-12-20
 402069,2026,Gruppe A,2027-01-08,20:30,Qualifikation,1L | Männer,U60 Muristalden,543,907458,Bienne Volleyboys,10001,905090,FALSE,,,,,,,,,,,,,,,Campus Muristalden (grosse Halle),3006,Bern,2026-11-24
 402465,2026,Gruppe D,2027-01-08,20:00,Qualifikation,1L | Männer,VBC Galina,7885,914110,Axpo Volley Näfels,2,914190,FALSE,,,,,,,,,,,,,,,Sporthalle Mühleholz 2,9490,Vaduz,2026-11-24
 402068,2026,Gruppe A,2027-01-09,15:30,Qualifikation,1L | Männer,VBC Servette Star-Onex,6903,901170,Chênois Genève Volleyball,10569,901060,FALSE,,,,,,,,,,,,,,,Ecole des Racettes 1-2,1213,Onex,2026-11-24
@@ -2312,6 +2311,7 @@ game_id,saison,gruppe,datum,zeit,phase,liga_txt,heim,heim_id,heim_club,gast,gast
 402474,2026,Gruppe D,2027-01-16,17:00,Qualifikation,1L | Männer,VBC Voléro Zürich,10,912470,Pallavolo Kreuzlingen,83,913252,FALSE,,,,,,,,,,,,,,,Im Birch 1-3,8050,Zürich,2026-11-24
 402067,2026,Gruppe A,2027-01-17,16:00,Qualifikation,1L | Männer,Nidau Volley,488,905270,VBC Lausanne,1085,902240,FALSE,,,,,,,,,,,,,,,Sporthalle Beunden 1-3,2560,Nidau,2026-11-24
 402205,2026,Gruppe B,2027-01-17,10:30,Qualifikation,1L | Männer,BTV Aarau,6145,910010,Volley Uni Bern,6246,907825,FALSE,,,,,,,,,,,,,,,Sporthalle Aarau Rohr 1-2,5032,Aarau,2026-11-24
+402325,2026,Gruppe C,2027-01-17,18:00,Qualifikation,1L | Männer,TV Lunkhofen,29,910292,SV Volley Wyna,5365,910750,FALSE,,,,,,,,,,,,,,,Turnhalle Gesamthalle,8917,Oberlunkhofen,2026-12-20
 402339,2026,Gruppe C,2027-01-17,15:00,Qualifikation,1L | Männer,VBC Kanti Baden,26,910054,#Dragons Lugano,4930,915155,FALSE,,,,,,,,,,,,,,,Kantonsschule 2+3,5400,Baden,2026-11-24
 402342,2026,Gruppe C,2027-01-17,14:00,Qualifikation,1L | Männer,Volley Emmen-Nord,77,911606,NNV Volley Talents Argovia,7553,910003,FALSE,,,,,,,,,,,,,,,Turnhalle Hübeli 1,6020,Emmen,2026-11-24
 402215,2026,Gruppe B,2027-01-18,20:30,Qualifikation,1L | Männer,Volero Aarberg,525,907005,VBC Langenthal,4482,907920,FALSE,,,,,,,,,,,,,,,Sporthalle AARfit 1,3270,Aarberg,2026-11-24
